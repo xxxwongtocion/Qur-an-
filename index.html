@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quran Player</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      min-height: 100vh;
+    }
+    header {
+      padding: 24px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    header p {
+      opacity: 0.8;
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 16px;
+    }
+    .player {
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .player h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
+    .surah-list {
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .surah-list input {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+    }
+    .list {
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    .surah {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .surah:hover {
+      background: rgba(255,255,255,0.12);
+    }
+    .surah span {
+      display: block;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      opacity: 0.7;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 768px) {
+      .container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body><header>
+  <h1>📖 Quran Audio Player</h1>
+  <p>Sikiliza Qurani Tukufu – Surah zote 114</p>
+</header><div class="container">
+  <div class="player">
+    <h2 id="nowPlaying">Chagua Surah</h2>
+    <p id="surahInfo">—</p>
+    <audio id="audio" controls></audio>
+  </div>  <div class="surah-list">
+    <input type="text" id="search" placeholder="Tafuta surah..." />
+    <div class="list" id="list"></div>
+  </div>
+</div><footer>
+  Imetengenezwa kwa mapenzi ya Qurani ❤️
+</footer><script>
+  // SAMPLE SURAH DATA (ongeza zote 114 kama ulivyo nazo)
+  const surahs = [
+    { number: 1, name: 'Al-Faatiha', arabic: 'الفاتحة', verses: 7 },
+    { number: 2, name: 'Al-Baqara', arabic: 'البقرة', verses: 286 },
+    { number: 3, name: 'Aal-i-Imraan', arabic: 'آل عمران', verses: 200 },
+    { number: 4, name: 'An-Nisaa', arabic: 'النساء', verses: 176 }
+  ];
+
+  const listEl = document.getElementById('list');
+  const audio = document.getElementById('audio');
+  const nowPlaying = document.getElementById('nowPlaying');
+  const surahInfo = document.getElementById('surahInfo');
+  const search = document.getElementById('search');
+
+  function renderList(data) {
+    listEl.innerHTML = '';
+    data.forEach(surah => {
+      const div = document.createElement('div');
+      div.className = 'surah';
+      div.innerHTML = `
+        <strong>${surah.number}. ${surah.name}</strong>
+        <span>${surah.arabic} • Ayat ${surah.verses}</span>
+      `;
+      div.onclick = () => playSurah(surah);
+      listEl.appendChild(div);
+    });
+  }
+
+  function playSurah(surah) {
+    nowPlaying.textContent = `${surah.name} (${surah.arabic})`;
+    surahInfo.textContent = `Surah ya ${surah.verses} ayat`;
+
+    // BADILISHA URL KULINGANA NA SOURCE YAKO YA AUDIO
+    audio.src = `https://example.com/quran/${surah.number}.mp3`;
+    audio.play();
+  }
+
+  search.addEventListener('input', () => {
+    const q = search.value.toLowerCase();
+    const filtered = surahs.filter(s =>
+      s.name.toLowerCase().includes(q) || s.arabic.includes(q)
+    );
+    renderList(filtered);
+  });
+
+  renderList(surahs);
+</script></body>
+  </html>
